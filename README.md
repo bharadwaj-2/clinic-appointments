@@ -61,4 +61,8 @@ Run `npm test`. The integration test starts a real HTTP server with temporary JS
 | The board appears stale | Inspect `GET /api/display` for the latest snapshot. In the browser Network tab, `/api/events` should remain open to receive updates. |
 | A call is visible but silent | Choose **Enable chime** on that specific display, then call a new appointment. Reloading a display restores the queue silently. |
 
-The server listens on the local computer and has no staff authentication. Use fictional records for the assessment. Run one server process per data directory. Optional environment variables are `PORT` (default `3000`) and `DATA_DIR` (default `./data` beside the server).
+The server has no staff authentication. Use fictional records for the assessment. Run one server process per data directory. Optional environment variables are `HOST` (default `127.0.0.1`), `PORT` (default `3000`) and `DATA_DIR` (default `./data` beside the server).
+
+## Host the reviewer demo
+
+The included Render configuration starts one free Node web service. Open its public URL for the doctor desk and append `/display` for the waiting room. Both screens share the same queue. Render's free filesystem is temporary, so appointments can disappear when the service sleeps, restarts or redeploys. [Deploy to Render](https://render.com/deploy?repo=https://github.com/bharadwaj-2/clinic-appointments)

@@ -119,7 +119,8 @@ if (
   const server = createApp(
     process.env.DATA_DIR || fileURLToPath(new URL("./data", import.meta.url)),
   );
-  server.listen(Number(process.env.PORT ?? 3000), "127.0.0.1", () =>
-    console.log("Clinic desk: http://127.0.0.1:" + server.address().port),
+  const host = process.env.HOST || "127.0.0.1";
+  server.listen(Number(process.env.PORT ?? 3000), host, () =>
+    console.log("Clinic desk: http://" + host + ":" + server.address().port),
   );
 }
